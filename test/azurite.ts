@@ -58,7 +58,8 @@ export function waitForStartup(
     let childAnnouncedStartup = false;
     let stdoutBuffer = "";
     const deadline = Date.now() + timeoutMs;
-    const startupMessage = `Azurite Table service successfully started on 127.0.0.1:${port}`;
+    // Azurite 3.38 reports the bound URL in its Table service ready banner.
+    const startupMessage = `Azurite Table service successfully listens on http://127.0.0.1:${port}`;
 
     const cleanupListeners = () => {
       if (pollTimer !== undefined) {
